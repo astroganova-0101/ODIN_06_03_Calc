@@ -9,7 +9,7 @@ result = 0
 
 def calc():
     global second
-    second = int(entry.get())
+    second = float(entry.get())
     if oper == '+':
         result = c.add(first, second)
     elif oper == '-':
@@ -30,9 +30,17 @@ def clear_entry():
 
 def set_operation(operation):
     global first, oper
-    first = int(entry.get())
+    first = float(entry.get())
     oper = operation
     entry.delete(0, END)
+
+
+def validate_entry():
+    e = entry.get()
+    txt = ''.join(b for b in e if b in "0123456789.-")
+    if e != txt:
+        entry.delete(0, END)
+        entry.insert(0, txt)
 
 
 window = Tk()
@@ -40,6 +48,7 @@ window.title("Калькулятор")
 
 entry = ttk.Entry()
 entry.grid(row=0, column=0,columnspan=4, sticky='ew')
+entry.bind('<KeyRelease>', lambda event: validate_entry())
 
 ttk.Button(text='1', command=lambda: enter_number("1")).grid(row=1, column=0)
 ttk.Button(text='2', command=lambda: enter_number("2")).grid(row=1, column=1)

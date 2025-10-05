@@ -1,11 +1,12 @@
-from  tkinter import *
-from  tkinter import ttk
+from tkinter import *
+from tkinter import ttk
 import calculator_logic as c
 
 oper = ''
 first = 0
 second = 0
 result = 0
+
 
 def calc():
     global second
@@ -31,8 +32,10 @@ def calc_square():
 def enter_number(number):
     entry.insert(END, number)
 
+
 def clear_entry():
     entry.delete(0, END)
+
 
 def set_operation(operation):
     global first, oper
@@ -53,7 +56,7 @@ window = Tk()
 window.title("Калькулятор")
 
 entry = ttk.Entry()
-entry.grid(row=0, column=0,columnspan=4, sticky='ew')
+entry.grid(row=0, column=0, columnspan=4, sticky='ew')
 entry.bind('<KeyRelease>', lambda event: validate_entry())
 
 ttk.Button(text='1', command=lambda: enter_number("1")).grid(row=1, column=0)

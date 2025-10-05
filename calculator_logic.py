@@ -11,4 +11,5 @@ def divide(a, b):
     if b != 0:
         return a / b
     else:
+        raise ZeroDivisionError
         return 'Ошибка! На ноль делить нельзя'

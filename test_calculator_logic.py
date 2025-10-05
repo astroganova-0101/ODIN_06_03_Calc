@@ -42,9 +42,15 @@ def test_divide():
     with pytest.raises(ZeroDivisionError):
         c.divide(-2, 0)
 
+def test_square():
+    assert c.square(10) == 100
+    assert c.square(-2) == 4
+    assert c.square(0) == 0
+
 
 test_add()
 test_subtruct()
 test_multiply()
 test_divide()
+test_square()
 print('Тесты пройдены успешно')

@@ -12,4 +12,7 @@ def divide(a, b):
         return a / b
     else:
         raise ZeroDivisionError
-        return 'Ошибка! На ноль делить нельзя'
+        # return 'Ошибка! На ноль делить нельзя'
+
+def square(a):
+    return a ** 2

@@ -22,6 +22,12 @@ def calc():
     entry.insert(0, str(result))
 
 
+def calc_square():
+    set_operation('squ')
+    result = c.square(first)
+    entry.insert(0, str(result))
+
+
 def enter_number(number):
     entry.insert(END, number)
 
@@ -64,6 +70,7 @@ ttk.Button(text='0', command=lambda: enter_number("0")).grid(row=4, column=0)
 ttk.Button(text='C', command=clear_entry).grid(row=4, column=1)
 ttk.Button(text='=', command=calc).grid(row=4, column=2)
 
+ttk.Button(text='square', command=calc_square).grid(row=0, column=4)
 ttk.Button(text='+', command=lambda: set_operation('+')).grid(row=1, column=4)
 ttk.Button(text='-', command=lambda: set_operation('-')).grid(row=2, column=4)
 ttk.Button(text='*', command=lambda: set_operation('*')).grid(row=3, column=4)
